@@ -63,7 +63,7 @@ export function Workbench({
   ) {
     try {
       if (!demoMode && modelConfigured) {
-        const response = await fetch("/api/run", {
+        const response = await fetch("api/run", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ case: target }),

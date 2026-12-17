@@ -41,7 +41,7 @@ export function App() {
   }, [])
 
   useEffect(() => {
-    fetch("/api/health")
+    fetch("api/health")
       .then((response) => (response.ok ? response.json() : Promise.reject(new Error("offline"))))
       .then((body: Health) => setHealth(body))
       .catch(() => setHealth({ modelConfigured: false, skillVersion: "1.0.0" }))
