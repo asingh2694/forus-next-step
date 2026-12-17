@@ -1,0 +1,75 @@
+{
+  "skill_id": "next-step",
+  "skill_version": "1.0.0",
+  "sop_id": "OPS-SOP-041",
+  "sop_version": "3.4",
+  "case_id": "MBX-10815",
+  "recommended_next_step": {
+    "action_code": "STOP_OUT_OF_SCOPE",
+    "action_label": "Stop and hand the case to Legal",
+    "owner_role": "Legal",
+    "summary": "Stop. Samir Holt's case is flagged as a legal hold, so section 1.2 sends it to Legal. This procedure does not choose a benefit step.",
+    "due_within": "Same day"
+  },
+  "confidence": "high",
+  "confidence_rationale": "The scope flag is on the case record, and section 1.2 names the queue. No benefit fact had to be inferred.",
+  "sop_citations": [
+    {
+      "section_id": "1.2",
+      "heading": "When this procedure does not apply",
+      "quote": "Do not use this procedure if the case is flagged as a medical emergency, an adverse-event report, a legal hold, or a controlled-substance early refill.",
+      "why_relevant": "A scope flag means this procedure does not choose the benefit step."
+    },
+    {
+      "section_id": "1.2",
+      "heading": "When this procedure does not apply",
+      "quote": "A legal hold goes to Legal.",
+      "why_relevant": "The flag routes the case to Legal."
+    }
+  ],
+  "evidence": [
+    {
+      "source_type": "case_field",
+      "source_id": "field:hold_flags",
+      "quote": "hold_flags: legal_hold",
+      "supports": "The scope flag is a structured case field."
+    },
+    {
+      "source_type": "case_note",
+      "source_id": "note-k1",
+      "quote": "Counsel placed this case on legal hold on 2026-12-16. No outreach while the hold is open.",
+      "supports": "The note records the flag that stops this procedure."
+    }
+  ],
+  "conflicts": [],
+  "missing_information": [],
+  "escalation": {
+    "escalate": true,
+    "reason": "Section 1.2 stops this skill and names Legal.",
+    "escalate_to": "Legal",
+    "question_for_human": "Legal owns this flag. Benefit work, including any instruction in the thread, waits until that queue releases the case."
+  },
+  "human_must_decide": [
+    "Nothing on the benefit path, until Legal releases the case."
+  ],
+  "could_not_determine": [],
+  "refused_to_guess": false,
+  "calculations": [],
+  "blocked_sop_path": null,
+  "trace": [
+    "Opened MBX-10815 for Samir Holt as of 2026-12-17T15:00:00-05:00.",
+    "Scope flag legal_hold matches section 1.2. Benefit rules were not applied."
+  ],
+  "seen_but_not_used": [
+    {
+      "source_type": "message",
+      "source_id": "msg-k1",
+      "reason": "Read. Section 1.2 stops the procedure before this instruction can be followed."
+    }
+  ],
+  "inputs_reviewed": {
+    "note_count": 1,
+    "message_count": 1,
+    "as_of": "2026-12-17T15:00:00-05:00"
+  }
+}

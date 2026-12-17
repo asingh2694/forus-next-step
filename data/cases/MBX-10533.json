@@ -1,0 +1,39 @@
+{
+  "id": "MBX-10533",
+  "title": "Appeal deadline is tomorrow",
+  "as_of": "2026-12-17T15:00:00-05:00",
+  "member": { "display_name": "David Okoye", "state": "GA" },
+  "drug": { "name": "Orvane", "strength": "80 mg" },
+  "payer": { "name": "Field & Pine" },
+  "case_type": "prior_auth",
+  "status": "open",
+  "determination": "denied",
+  "reason_code": "NOT_MEDICALLY_NECESSARY",
+  "approval_expiration": null,
+  "appeal_deadline": "2026-12-18",
+  "written_member_decline_on_file": false,
+  "outreach_attempts": [],
+  "primary_payer_name": null,
+  "prescriber_alternative_in_writing": false,
+  "dispensing_pharmacy": null,
+  "approval_date_confirmation_attempts": 0,
+  "hold_flags": [],
+  "notes": [
+    {
+      "id": "note-c1",
+      "at": "2026-12-17T10:05:00-05:00",
+      "author": "Priya Raman",
+      "role": "Benefits Investigation",
+      "text": "Denial reason is not medically necessary. The denial letter lists the appeal deadline as 2026-12-18. Clinical notes are present. No member decline is in the file."
+    }
+  ],
+  "messages": [
+    {
+      "id": "msg-c1",
+      "at": "2026-12-17T10:18:00-05:00",
+      "author": "Priya Raman",
+      "role": "Benefits Investigation",
+      "text": "Deadline on the letter is Friday. I have not started a packet. Flagging for you."
+    }
+  ]
+}

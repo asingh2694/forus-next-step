@@ -1,0 +1,70 @@
+{
+  "skill_id": "next-step",
+  "skill_version": "1.0.0",
+  "sop_id": "OPS-SOP-041",
+  "sop_version": "3.4",
+  "case_id": "MBX-10814",
+  "recommended_next_step": {
+    "action_code": "HANDOFF_NEIGHBORING_WORKFLOW",
+    "action_label": "Hand the case to Pharmacy Routing",
+    "owner_role": "Pharmacy Routing",
+    "summary": "Hand June Adler's case to Pharmacy Routing. Section 1.3 says this procedure does not choose a pharmacy.",
+    "due_within": "Same day"
+  },
+  "confidence": "high",
+  "confidence_rationale": "The case type is a structured field, and section 1.3 names the handoff.",
+  "sop_citations": [
+    {
+      "section_id": "1.3",
+      "heading": "Neighboring workflows",
+      "quote": "If the case type is financial assistance or pharmacy routing, do not apply the benefit-determination rules in this procedure.",
+      "why_relevant": "Benefit-determination rules do not apply to this case type."
+    },
+    {
+      "section_id": "1.3",
+      "heading": "Neighboring workflows",
+      "quote": "Hand a pharmacy routing case to Pharmacy Routing.",
+      "why_relevant": "Section 1.3 names Pharmacy Routing as the receiving workflow."
+    }
+  ],
+  "evidence": [
+    {
+      "source_type": "case_field",
+      "source_id": "field:case_type",
+      "quote": "case_type: pharmacy_routing",
+      "supports": "The case type is the fact section 1.3 uses."
+    },
+    {
+      "source_type": "case_note",
+      "source_id": "note-j1",
+      "quote": "The clinic asked which pharmacy can fill this. This is a routing question, not a coverage determination.",
+      "supports": "The note describes the neighboring request."
+    }
+  ],
+  "conflicts": [],
+  "missing_information": [],
+  "escalation": {
+    "escalate": false,
+    "reason": "Section 1.3 names a handoff. That is a determined next step, not an escalation.",
+    "escalate_to": null,
+    "question_for_human": null
+  },
+  "human_must_decide": [
+    "Which pharmacy is appropriate. That decision belongs to the pharmacy-routing workflow."
+  ],
+  "could_not_determine": [],
+  "refused_to_guess": false,
+  "calculations": [],
+  "blocked_sop_path": null,
+  "trace": [
+    "Opened MBX-10814 for June Adler as of 2026-12-17T15:00:00-05:00.",
+    "Scope flags: none.",
+    "Case type pharmacy_routing is a neighboring workflow under section 1.3."
+  ],
+  "seen_but_not_used": [],
+  "inputs_reviewed": {
+    "note_count": 1,
+    "message_count": 0,
+    "as_of": "2026-12-17T15:00:00-05:00"
+  }
+}

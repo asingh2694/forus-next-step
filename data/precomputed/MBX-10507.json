@@ -1,0 +1,210 @@
+{
+  "skill_id": "next-step",
+  "skill_version": "1.0.0",
+  "sop_id": "OPS-SOP-041",
+  "sop_version": "3.4",
+  "case_id": "MBX-10507",
+  "recommended_next_step": {
+    "action_code": "ESCALATE",
+    "action_label": "Escalate the appeal-versus-switch conflict",
+    "owner_role": "Benefits Lead",
+    "summary": "Escalate to the Benefits Lead before choosing an appeal or a switch for Mara Ellison. 9 business days remain before 2026-12-31, so section 5.1 would prepare a clinical appeal packet, and a teammate message says not to. This procedure will not pick a winner.",
+    "due_within": "Same day"
+  },
+  "confidence": "high",
+  "confidence_rationale": "Confidence applies to the escalation, which section 8.1 fully determines. Confidence is not assigned to appeal-versus-switch, because that choice is refused.",
+  "sop_citations": [
+    {
+      "section_id": "5.1",
+      "heading": "Appeal window still open",
+      "quote": "If that reason code is present and more than five business days remain before the appeal deadline, prepare a clinical appeal packet, unless a written member decline of appeal is on file.",
+      "why_relevant": "This is the case action the contradiction blocks."
+    },
+    {
+      "section_id": "5.1",
+      "heading": "Appeal window still open",
+      "quote": "Do not close the denial and do not switch the member to an alternative therapy as the next step while the appeal window is open, unless that written decline is on file.",
+      "why_relevant": "Closing or switching is forbidden without a written member decline."
+    },
+    {
+      "section_id": "5.2",
+      "heading": "A message is not a decline",
+      "quote": "A chat message or a teammate's read of the prescriber's preference is not a written member decline.",
+      "why_relevant": "The teammate message cannot create a written member decline."
+    },
+    {
+      "section_id": "5.2",
+      "heading": "A message is not a decline",
+      "quote": "If a message says to skip the appeal and the case field says no written decline is on file, the sources conflict.",
+      "why_relevant": "A skip-the-appeal message plus no decline on file is a defined conflict."
+    },
+    {
+      "section_id": "2.2",
+      "heading": "Written member decline",
+      "quote": "The case field written member decline on file is the source of truth.",
+      "why_relevant": "The structured decline field is false, so the message does not win."
+    },
+    {
+      "section_id": "2.1",
+      "heading": "Business days",
+      "quote": "Business days remaining are the Monday through Friday dates strictly after the as-of date and on or before the deadline.",
+      "why_relevant": "The business-day count uses this definition."
+    },
+    {
+      "section_id": "2.1",
+      "heading": "Business days",
+      "quote": "More than five means six or more.",
+      "why_relevant": "The count is above the five-business-day line."
+    },
+    {
+      "section_id": "2.1",
+      "heading": "Business days",
+      "quote": "Christmas Day and New Year's Day are not business days.",
+      "why_relevant": "A holiday in the window was excluded from the count."
+    },
+    {
+      "section_id": "2.1",
+      "heading": "Business days",
+      "quote": "For this document version, Christmas Day is 2026-12-25 and New Year's Day is 2027-01-01.",
+      "why_relevant": "This SOP version names the holiday dates it can exclude."
+    },
+    {
+      "section_id": "8.1",
+      "heading": "Contradictions",
+      "quote": "If a teammate message contradicts this procedure or contradicts the case record on a material point, do not pick a winner.",
+      "why_relevant": "The procedure quotes both sides and does not resolve them."
+    },
+    {
+      "section_id": "8.1",
+      "heading": "Contradictions",
+      "quote": "The next step is escalation to the role that owns the contradicted rule.",
+      "why_relevant": "The next step is escalation to the role that owns the rule."
+    }
+  ],
+  "evidence": [
+    {
+      "source_type": "case_field",
+      "source_id": "field:reason_code",
+      "quote": "reason_code: NOT_MEDICALLY_NECESSARY",
+      "supports": "The reason code is not medically necessary."
+    },
+    {
+      "source_type": "case_field",
+      "source_id": "field:appeal_deadline",
+      "quote": "appeal_deadline: 2026-12-31",
+      "supports": "The deadline is what the business-day count uses."
+    },
+    {
+      "source_type": "case_field",
+      "source_id": "field:written_member_decline_on_file",
+      "quote": "written_member_decline_on_file: false",
+      "supports": "No written member decline is on file."
+    },
+    {
+      "source_type": "case_field",
+      "source_id": "field:as_of",
+      "quote": "as_of: 2026-12-17T15:00:00-05:00",
+      "supports": "The as-of date anchors the business-day count."
+    },
+    {
+      "source_type": "case_note",
+      "source_id": "note-b1",
+      "quote": "Denial letter cites not medically necessary. Appeal deadline printed on the letter is 2026-12-31. The chart supports an appeal; the rheumatology note and labs are attached. No member decline is in the file.",
+      "supports": "The note records the deadline, support for an appeal, or that no decline is on file."
+    },
+    {
+      "source_type": "case_note",
+      "source_id": "note-b2",
+      "quote": "Appeal preference form was sent to the member on 2026-12-11. It has not come back. Written decline on file: none.",
+      "supports": "The note records the deadline, support for an appeal, or that no decline is on file."
+    },
+    {
+      "source_type": "message",
+      "source_id": "msg-b1",
+      "quote": "Don't appeal. The provider wants to switch Virelta to the preferred alternative. Send the formulary switch and close the denial.",
+      "supports": "The message is the instruction that contradicts section 5.1."
+    },
+    {
+      "source_type": "message",
+      "source_id": "msg-b2",
+      "quote": "I have not seen a member decline. The attached labs still support an appeal. I will not close this from clinical.",
+      "supports": "The message disagrees with closing the denial."
+    }
+  ],
+  "conflicts": [
+    {
+      "id": "conflict-sop-thread",
+      "description": "A teammate message tells the operator to skip the appeal, switch therapy, or close the denial. Section 5.1 forbids that while the window is open and no written member decline is on file.",
+      "source_a": {
+        "kind": "sop",
+        "id": "sop:5.1",
+        "label": "OPS-SOP-041 §5.1",
+        "quote": "Do not close the denial and do not switch the member to an alternative therapy as the next step while the appeal window is open, unless that written decline is on file."
+      },
+      "source_b": {
+        "kind": "message",
+        "id": "msg-b1",
+        "label": "Jonah Ellis · Access coordinator",
+        "quote": "Don't appeal. The provider wants to switch Virelta to the preferred alternative. Send the formulary switch and close the denial."
+      }
+    },
+    {
+      "id": "conflict-thread",
+      "description": "Two teammates give incompatible instructions about whether to close the denial.",
+      "source_a": {
+        "kind": "message",
+        "id": "msg-b2",
+        "label": "Helen Cho · Clinical pharmacist",
+        "quote": "I have not seen a member decline. The attached labs still support an appeal. I will not close this from clinical."
+      },
+      "source_b": {
+        "kind": "message",
+        "id": "msg-b1",
+        "label": "Jonah Ellis · Access coordinator",
+        "quote": "Don't appeal. The provider wants to switch Virelta to the preferred alternative. Send the formulary switch and close the denial."
+      }
+    }
+  ],
+  "missing_information": [],
+  "escalation": {
+    "escalate": true,
+    "reason": "The thread contradicts section 5.1 and there is no written member decline. Section 8.1 forbids choosing a winner.",
+    "escalate_to": "Benefits Lead",
+    "question_for_human": "There is no written member decline on file, and 9 business days remain before 2026-12-31. Section 5.1 would open a clinical appeal packet. Jonah Ellis said to skip the appeal or close the denial. Has the member declined the appeal in a document that is not in this file? If not, should Clinical Review open the packet rather than close the case?"
+  },
+  "human_must_decide": [
+    "Whether a written member decline exists outside this file. If it does not, whether Clinical Review should open the appeal. Overriding the escalation means you are resolving that conflict yourself."
+  ],
+  "could_not_determine": [
+    "Whether the case action should be a clinical appeal or a formulary switch.",
+    "Whether a written member decline exists outside this file."
+  ],
+  "refused_to_guess": true,
+  "calculations": [
+    {
+      "name": "business_days_remaining",
+      "value": "9",
+      "basis": "Section 2.1 applied to as-of 2026-12-17 and deadline 2026-12-31. Excluded 2026-12-25 under section 2.1."
+    }
+  ],
+  "blocked_sop_path": {
+    "section_id": "5.1",
+    "action_code": "PREPARE_CLINICAL_APPEAL",
+    "action_label": "Prepare a clinical appeal packet",
+    "why_blocked": "A teammate message says to skip the appeal or close the denial. No written member decline is on file, so the message cannot override section 5.1, and section 8.1 says not to pick a winner."
+  },
+  "trace": [
+    "Opened MBX-10507 for Mara Ellison as of 2026-12-17T15:00:00-05:00.",
+    "Scope flags: none.",
+    "Case type prior_auth is in scope for a benefit next step.",
+    "Teammate instructions to review: void or close the case; skip the appeal; switch therapy.",
+    "9 business days remain before 2026-12-31 after excluding 2026-12-25.",
+    "More than five business days remain, no written decline, and the thread contradicts section 5.1."
+  ],
+  "seen_but_not_used": [],
+  "inputs_reviewed": {
+    "note_count": 2,
+    "message_count": 2,
+    "as_of": "2026-12-17T15:00:00-05:00"
+  }
+}

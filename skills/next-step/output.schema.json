@@ -1,0 +1,244 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "next-step.output.schema.json",
+  "title": "next-step skill output v1.0.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "skill_id",
+    "skill_version",
+    "sop_id",
+    "sop_version",
+    "case_id",
+    "recommended_next_step",
+    "confidence",
+    "confidence_rationale",
+    "sop_citations",
+    "evidence",
+    "conflicts",
+    "missing_information",
+    "escalation",
+    "human_must_decide",
+    "could_not_determine",
+    "refused_to_guess",
+    "calculations",
+    "blocked_sop_path",
+    "trace",
+    "seen_but_not_used",
+    "inputs_reviewed"
+  ],
+  "properties": {
+    "skill_id": { "const": "next-step" },
+    "skill_version": { "const": "1.0.0" },
+    "sop_id": { "const": "OPS-SOP-041" },
+    "sop_version": { "const": "3.4" },
+    "case_id": { "type": "string", "minLength": 1 },
+    "recommended_next_step": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["action_code", "action_label", "owner_role", "summary", "due_within"],
+      "properties": {
+        "action_code": {
+          "enum": [
+            "START_OF_THERAPY_OUTREACH",
+            "CONFIRM_PHARMACY_APPROVAL",
+            "CONFIRM_APPROVAL_DATES",
+            "PREPARE_CLINICAL_APPEAL",
+            "REQUEST_PRESCRIBER_DECISION",
+            "INITIATE_ALTERNATIVE_BENEFIT_CHECK",
+            "RESUBMIT_WITH_PRIMARY_EOB",
+            "REQUEST_PRIMARY_COVERAGE_DOCS",
+            "HANDOFF_NEIGHBORING_WORKFLOW",
+            "STOP_OUT_OF_SCOPE",
+            "ESCALATE"
+          ]
+        },
+        "action_label": { "type": "string", "minLength": 1 },
+        "owner_role": { "$ref": "#/definitions/role" },
+        "summary": { "type": "string", "minLength": 1 },
+        "due_within": { "enum": ["1 business day", "2 business days", "Same day", null] }
+      }
+    },
+    "confidence": { "enum": ["high", "medium", "low"] },
+    "confidence_rationale": { "type": "string", "minLength": 1 },
+    "sop_citations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["section_id", "heading", "quote", "why_relevant"],
+        "properties": {
+          "section_id": { "type": "string", "minLength": 1 },
+          "heading": { "type": "string", "minLength": 1 },
+          "quote": { "type": "string", "minLength": 1 },
+          "why_relevant": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/evidence" }
+    },
+    "conflicts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "description", "source_a", "source_b"],
+        "properties": {
+          "id": { "type": "string" },
+          "description": { "type": "string", "minLength": 1 },
+          "source_a": { "$ref": "#/definitions/side" },
+          "source_b": { "$ref": "#/definitions/side" }
+        }
+      }
+    },
+    "missing_information": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["field", "why_needed", "blocking"],
+        "properties": {
+          "field": { "type": "string" },
+          "why_needed": { "type": "string" },
+          "blocking": { "type": "boolean" }
+        }
+      }
+    },
+    "escalation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["escalate", "reason", "escalate_to", "question_for_human"],
+      "properties": {
+        "escalate": { "type": "boolean" },
+        "reason": { "type": "string", "minLength": 1 },
+        "escalate_to": { "anyOf": [{ "$ref": "#/definitions/role" }, { "type": "null" }] },
+        "question_for_human": { "type": ["string", "null"] }
+      }
+    },
+    "human_must_decide": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "could_not_determine": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "refused_to_guess": { "type": "boolean" },
+    "calculations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "value", "basis"],
+        "properties": {
+          "name": { "type": "string" },
+          "value": { "type": "string" },
+          "basis": { "type": "string" }
+        }
+      }
+    },
+    "blocked_sop_path": {
+      "anyOf": [
+        { "type": "null" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["section_id", "action_code", "action_label", "why_blocked"],
+          "properties": {
+            "section_id": { "type": "string" },
+            "action_code": {
+              "enum": [
+                "START_OF_THERAPY_OUTREACH",
+                "CONFIRM_PHARMACY_APPROVAL",
+                "CONFIRM_APPROVAL_DATES",
+                "PREPARE_CLINICAL_APPEAL",
+                "REQUEST_PRESCRIBER_DECISION",
+                "INITIATE_ALTERNATIVE_BENEFIT_CHECK",
+                "RESUBMIT_WITH_PRIMARY_EOB",
+                "REQUEST_PRIMARY_COVERAGE_DOCS",
+                "HANDOFF_NEIGHBORING_WORKFLOW",
+                "STOP_OUT_OF_SCOPE",
+                "ESCALATE"
+              ]
+            },
+            "action_label": { "type": "string" },
+            "why_blocked": { "type": "string" }
+          }
+        }
+      ]
+    },
+    "trace": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string" }
+    },
+    "seen_but_not_used": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["source_type", "source_id", "reason"],
+        "properties": {
+          "source_type": { "enum": ["case_note", "message"] },
+          "source_id": { "type": "string" },
+          "reason": { "type": "string" }
+        }
+      }
+    },
+    "inputs_reviewed": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["note_count", "message_count", "as_of"],
+      "properties": {
+        "note_count": { "type": "integer", "minimum": 0 },
+        "message_count": { "type": "integer", "minimum": 0 },
+        "as_of": { "type": "string" }
+      }
+    }
+  },
+  "definitions": {
+    "role": {
+      "enum": [
+        "Benefits Investigation operator",
+        "Member Advocacy",
+        "Clinical Review",
+        "Provider Relations",
+        "Benefits Lead",
+        "Member Advocacy Lead",
+        "Compliance",
+        "Emergency queue",
+        "Drug Safety",
+        "Legal",
+        "Pharmacy Compliance",
+        "Financial Assistance",
+        "Pharmacy Routing"
+      ]
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source_type", "source_id", "quote", "supports"],
+      "properties": {
+        "source_type": { "enum": ["case_note", "message", "case_field"] },
+        "source_id": { "type": "string" },
+        "quote": { "type": "string", "minLength": 1 },
+        "supports": { "type": "string", "minLength": 1 }
+      }
+    },
+    "side": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "id", "label", "quote"],
+      "properties": {
+        "kind": { "enum": ["sop", "message", "case_note", "case_field"] },
+        "id": { "type": "string" },
+        "label": { "type": "string" },
+        "quote": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}

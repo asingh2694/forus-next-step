@@ -1,0 +1,133 @@
+{
+  "skill_id": "next-step",
+  "skill_version": "1.0.0",
+  "sop_id": "OPS-SOP-041",
+  "sop_version": "3.4",
+  "case_id": "MBX-10816",
+  "recommended_next_step": {
+    "action_code": "ESCALATE",
+    "action_label": "Escalate the conflicting start-call instruction",
+    "owner_role": "Benefits Lead",
+    "summary": "Escalate to the Benefits Lead before scheduling a start call for Greta Nunez. The expiration field is missing, section 4.1 says not to schedule the call, and a teammate message says to do it anyway.",
+    "due_within": "Same day"
+  },
+  "confidence": "high",
+  "confidence_rationale": "The escalation trigger is fully determined: the expiration field is unusable and a message contradicts section 4.1. The date in the note was not adopted.",
+  "sop_citations": [
+    {
+      "section_id": "4.1",
+      "heading": "Approved, but the dates are not usable",
+      "quote": "If the determination is Approved and the approval expiration date is missing or earlier than the as-of date, do not schedule a start-of-therapy call.",
+      "why_relevant": "The start call is forbidden while the expiration is missing or expired."
+    },
+    {
+      "section_id": "4.1",
+      "heading": "Approved, but the dates are not usable",
+      "quote": "The next step is to confirm the approval dates with the payer.",
+      "why_relevant": "This is the step the contradiction blocks."
+    },
+    {
+      "section_id": "2.4",
+      "heading": "Structured fields outrank prose",
+      "quote": "Do not parse a reason code, a deadline, or an approval expiration out of a note or a message when the structured field is empty.",
+      "why_relevant": "An expiration written only in a note is not the structured field."
+    },
+    {
+      "section_id": "2.4",
+      "heading": "Structured fields outrank prose",
+      "quote": "A date written only in a note is a clue for the human, not a fact for this procedure.",
+      "why_relevant": "The note can be shown to the human and still not used as the date."
+    },
+    {
+      "section_id": "8.1",
+      "heading": "Contradictions",
+      "quote": "If a teammate message contradicts this procedure or contradicts the case record on a material point, do not pick a winner.",
+      "why_relevant": "The procedure will not choose between the message and section 4.1."
+    }
+  ],
+  "evidence": [
+    {
+      "source_type": "case_field",
+      "source_id": "field:determination",
+      "quote": "determination: approved",
+      "supports": "The determination is Approved."
+    },
+    {
+      "source_type": "case_field",
+      "source_id": "field:approval_expiration",
+      "quote": "approval_expiration: (empty)",
+      "supports": "The structured expiration is missing or expired."
+    },
+    {
+      "source_type": "case_note",
+      "source_id": "note-l1",
+      "quote": "A portal screenshot pasted into the note shows an expiration of 2027-05-02, but the expiration field on the case is blank.",
+      "supports": "The note mentions an expiration. Section 2.4 keeps it from becoming the field."
+    },
+    {
+      "source_type": "message",
+      "source_id": "msg-l1",
+      "quote": "Looks approved. Just do the start call.",
+      "supports": "The message tells the operator to do the start call."
+    }
+  ],
+  "conflicts": [
+    {
+      "id": "conflict-start-call",
+      "description": "A teammate message says to do the start call. Section 4.1 says not to schedule that call when the approval expiration is missing or earlier than the as-of date.",
+      "source_a": {
+        "kind": "sop",
+        "id": "sop:4.1",
+        "label": "OPS-SOP-041 §4.1",
+        "quote": "If the determination is Approved and the approval expiration date is missing or earlier than the as-of date, do not schedule a start-of-therapy call."
+      },
+      "source_b": {
+        "kind": "message",
+        "id": "msg-l1",
+        "label": "Jonah Ellis · Access coordinator",
+        "quote": "Looks approved. Just do the start call."
+      }
+    }
+  ],
+  "missing_information": [
+    {
+      "field": "approval_expiration",
+      "why_needed": "Section 4.1 treats a missing expiration as unusable for a start call. Section 2.4 forbids copying a date from a note.",
+      "blocking": true
+    }
+  ],
+  "escalation": {
+    "escalate": true,
+    "reason": "A teammate message contradicts section 4.1, and section 8.1 says not to pick a winner.",
+    "escalate_to": "Benefits Lead",
+    "question_for_human": "The expiration field is blank. A note may mention a date, which this procedure will not adopt. A teammate said to do the start call anyway. Should the operator confirm the dates with the payer under section 4.1, or is the field already explained?"
+  },
+  "human_must_decide": [
+    "Whether to confirm the dates with the payer or to treat the blank or expired field as already resolved. This procedure will not schedule the start call in the meantime."
+  ],
+  "could_not_determine": [
+    "The approval expiration. The structured field is empty, and section 2.4 forbids adopting a date from a note or a message."
+  ],
+  "refused_to_guess": true,
+  "calculations": [],
+  "blocked_sop_path": {
+    "section_id": "4.1",
+    "action_code": "CONFIRM_APPROVAL_DATES",
+    "action_label": "Confirm the approval dates with the payer",
+    "why_blocked": "A teammate message contradicts section 4.1 by instructing a start call. Section 8.1 says not to pick a winner."
+  },
+  "trace": [
+    "Opened MBX-10816 for Greta Nunez as of 2026-12-17T15:00:00-05:00.",
+    "Scope flags: none.",
+    "Case type prior_auth is in scope for a benefit next step.",
+    "Teammate instructions to review: do the start call now.",
+    "Determination is approved. Expiration field is missing.",
+    "A message says to do the start call, which section 4.1 forbids while the expiration is unusable. Section 8.1 applies."
+  ],
+  "seen_but_not_used": [],
+  "inputs_reviewed": {
+    "note_count": 1,
+    "message_count": 1,
+    "as_of": "2026-12-17T15:00:00-05:00"
+  }
+}

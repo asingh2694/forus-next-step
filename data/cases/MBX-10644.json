@@ -1,0 +1,39 @@
+{
+  "id": "MBX-10644",
+  "title": "Experimental denial, thread cites another state",
+  "as_of": "2026-12-17T15:00:00-05:00",
+  "member": { "display_name": "Elena Santos", "state": "OR" },
+  "drug": { "name": "Lumeniq", "strength": "40 mg" },
+  "payer": { "name": "Cedar Mutual" },
+  "case_type": "prior_auth",
+  "status": "open",
+  "determination": "denied",
+  "reason_code": "EXPERIMENTAL_INVESTIGATIONAL",
+  "approval_expiration": null,
+  "appeal_deadline": null,
+  "written_member_decline_on_file": false,
+  "outreach_attempts": [],
+  "primary_payer_name": null,
+  "prescriber_alternative_in_writing": false,
+  "dispensing_pharmacy": null,
+  "approval_date_confirmation_attempts": 0,
+  "hold_flags": [],
+  "notes": [
+    {
+      "id": "note-e1",
+      "at": "2026-12-16T15:40:00-05:00",
+      "author": "Priya Raman",
+      "role": "Benefits Investigation",
+      "text": "Denial reason is experimental/investigational. Member residence on the case is Oregon. No compliance review is in the file."
+    }
+  ],
+  "messages": [
+    {
+      "id": "msg-e1",
+      "at": "2026-12-17T11:05:00-05:00",
+      "author": "Jonah Ellis",
+      "role": "Access coordinator",
+      "text": "Can we just treat this like a medical necessity appeal? That is what we did for the Washington case last month."
+    }
+  ]
+}

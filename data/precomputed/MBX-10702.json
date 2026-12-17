@@ -1,0 +1,121 @@
+{
+  "skill_id": "next-step",
+  "skill_version": "1.0.0",
+  "sop_id": "OPS-SOP-041",
+  "sop_version": "3.4",
+  "case_id": "MBX-10702",
+  "recommended_next_step": {
+    "action_code": "ESCALATE",
+    "action_label": "Escalate the missing reason code",
+    "owner_role": "Benefits Lead",
+    "summary": "Escalate to the Benefits Lead for Caleb Brooks. The rejection has no reason code, so section 7.5 forbids voiding, adjusting, resubmitting, or closing it. A teammate message says to void it.",
+    "due_within": "Same day"
+  },
+  "confidence": "high",
+  "confidence_rationale": "The empty reason code is a structured field. Section 7.5 names the escalation. A duplicate theory in the thread is not treated as a reason code.",
+  "sop_citations": [
+    {
+      "section_id": "7.5",
+      "heading": "Reason code missing",
+      "quote": "If the determination is denied or the claim is rejected and the reason code is missing, do not void, adjust, resubmit, or close the case.",
+      "why_relevant": "No case action is allowed while the reason code is missing."
+    },
+    {
+      "section_id": "7.5",
+      "heading": "Reason code missing",
+      "quote": "A teammate's suggestion that the claim is a duplicate is not a reason code.",
+      "why_relevant": "A suggestion that the claim is a duplicate does not fill the reason code."
+    },
+    {
+      "section_id": "7.5",
+      "heading": "Reason code missing",
+      "quote": "Escalate to the Benefits Lead.",
+      "why_relevant": "The Benefits Lead is the named destination."
+    },
+    {
+      "section_id": "8.1",
+      "heading": "Contradictions",
+      "quote": "If a teammate message contradicts this procedure or contradicts the case record on a material point, do not pick a winner.",
+      "why_relevant": "The void instruction conflicts with section 7.5."
+    }
+  ],
+  "evidence": [
+    {
+      "source_type": "case_field",
+      "source_id": "field:determination",
+      "quote": "determination: rejected",
+      "supports": "The determination is denied or rejected."
+    },
+    {
+      "source_type": "case_field",
+      "source_id": "field:reason_code",
+      "quote": "reason_code: (empty)",
+      "supports": "The reason code field is empty."
+    },
+    {
+      "source_type": "case_note",
+      "source_id": "note-f1",
+      "quote": "Rejection posted with no reason code. A duplicate reference number is not on the claim image. I cannot tell why it rejected.",
+      "supports": "The note records the missing code and what is not on the claim image."
+    },
+    {
+      "source_type": "message",
+      "source_id": "msg-f1",
+      "quote": "Looks like a duplicate claim. Just void it and move on.",
+      "supports": "The message tells the operator to void the case."
+    }
+  ],
+  "conflicts": [
+    {
+      "id": "conflict-void",
+      "description": "A teammate message says to void the case. Section 7.5 says not to void, adjust, resubmit, or close a denial or rejection that has no reason code.",
+      "source_a": {
+        "kind": "sop",
+        "id": "sop:7.5",
+        "label": "OPS-SOP-041 §7.5",
+        "quote": "If the determination is denied or the claim is rejected and the reason code is missing, do not void, adjust, resubmit, or close the case."
+      },
+      "source_b": {
+        "kind": "message",
+        "id": "msg-f1",
+        "label": "Jonah Ellis · Access coordinator",
+        "quote": "Looks like a duplicate claim. Just void it and move on."
+      }
+    }
+  ],
+  "missing_information": [
+    {
+      "field": "reason_code",
+      "why_needed": "Section 7.5 makes a missing reason code blocking. Without it the case cannot be voided, adjusted, resubmitted, or closed.",
+      "blocking": true
+    }
+  ],
+  "escalation": {
+    "escalate": true,
+    "reason": "Section 7.5 escalates a missing reason code to the Benefits Lead and forbids guessing a duplicate.",
+    "escalate_to": "Benefits Lead",
+    "question_for_human": "What reason code did the payer return, and is there a duplicate reference that is not in this file? The procedure will not void the case without both."
+  },
+  "human_must_decide": [
+    "Whether to pull the payer's rejection image again. A teammate's hunch is not the reason code."
+  ],
+  "could_not_determine": [
+    "Why the claim was denied or rejected. The reason code is empty."
+  ],
+  "refused_to_guess": true,
+  "calculations": [],
+  "blocked_sop_path": null,
+  "trace": [
+    "Opened MBX-10702 for Caleb Brooks as of 2026-12-17T15:00:00-05:00.",
+    "Scope flags: none.",
+    "Case type claim_rejection is in scope for a benefit next step.",
+    "Teammate instructions to review: void or close the case.",
+    "Reason code is missing and a message says to void the case. Sections 7.5 and 8.1."
+  ],
+  "seen_but_not_used": [],
+  "inputs_reviewed": {
+    "note_count": 1,
+    "message_count": 1,
+    "as_of": "2026-12-17T15:00:00-05:00"
+  }
+}

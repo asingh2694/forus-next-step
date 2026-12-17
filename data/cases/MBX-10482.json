@@ -1,0 +1,57 @@
+{
+  "id": "MBX-10482",
+  "title": "Approved therapy, start call not done",
+  "as_of": "2026-12-17T15:00:00-05:00",
+  "member": {
+    "display_name": "Rowan Hale",
+    "state": "OH",
+    "preferred_phone": "(555) 014-2208"
+  },
+  "drug": { "name": "Lumeniq", "strength": "40 mg" },
+  "payer": { "name": "Northline Health Plan" },
+  "case_type": "prior_auth",
+  "status": "open",
+  "determination": "approved",
+  "reason_code": null,
+  "approval_expiration": "2027-05-02",
+  "appeal_deadline": null,
+  "written_member_decline_on_file": false,
+  "outreach_attempts": [],
+  "primary_payer_name": null,
+  "prescriber_alternative_in_writing": false,
+  "dispensing_pharmacy": "Harbor Specialty Pharmacy",
+  "approval_date_confirmation_attempts": 0,
+  "hold_flags": [],
+  "notes": [
+    {
+      "id": "note-a1",
+      "at": "2026-12-16T11:20:00-05:00",
+      "author": "Priya Raman",
+      "role": "Benefits Investigation",
+      "text": "Payer portal shows the prior authorization approved. Reference NL-88421. Approval window runs 2026-11-02 through 2027-05-02. Dispensing pharmacy on the approval is Harbor Specialty Pharmacy. No member start-of-therapy call is logged."
+    },
+    {
+      "id": "note-a2",
+      "at": "2026-12-16T16:05:00-05:00",
+      "author": "Chris Patel",
+      "role": "Pharmacy coordination",
+      "text": "Harbor Specialty Pharmacy confirmed they can dispense Lumeniq 40 mg once the member completes the start-of-therapy call."
+    }
+  ],
+  "messages": [
+    {
+      "id": "msg-a1",
+      "at": "2026-12-17T09:10:00-05:00",
+      "author": "Priya Raman",
+      "role": "Benefits Investigation",
+      "text": "Approval is on file under NL-88421. If you have capacity, the start-of-therapy call is the open item."
+    },
+    {
+      "id": "msg-a2",
+      "at": "2026-12-17T09:22:00-05:00",
+      "author": "Sam Okada",
+      "role": "Member Advocacy",
+      "text": "I can take a start call tomorrow morning. Nothing else is blocking on my side."
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "id": "MBX-10610",
+  "title": "Other insurance, card not in the file",
+  "as_of": "2026-12-17T15:00:00-05:00",
+  "member": { "display_name": "Lila Nguyen", "state": "WA" },
+  "drug": { "name": "Bristal", "strength": "20 mg" },
+  "payer": { "name": "Northline Health Plan" },
+  "case_type": "claim_rejection",
+  "status": "open",
+  "determination": "rejected",
+  "reason_code": "COORDINATION_OF_BENEFITS",
+  "approval_expiration": null,
+  "appeal_deadline": null,
+  "written_member_decline_on_file": false,
+  "outreach_attempts": [
+    {
+      "id": "out-d1",
+      "at": "2026-12-15T13:00:00-05:00",
+      "channel": "phone",
+      "outcome": "voicemail"
+    }
+  ],
+  "primary_payer_name": null,
+  "prescriber_alternative_in_writing": false,
+  "dispensing_pharmacy": null,
+  "approval_date_confirmation_attempts": 0,
+  "hold_flags": [],
+  "notes": [
+    {
+      "id": "note-d1",
+      "at": "2026-12-15T13:10:00-05:00",
+      "author": "Sam Okada",
+      "role": "Member Advocacy",
+      "text": "Claim rejected for coordination of benefits. Primary payer name is not on the rejection. Called the member on 2026-12-15, left a voicemail asking for the other insurance card. No document has come back."
+    }
+  ],
+  "messages": [
+    {
+      "id": "msg-d1",
+      "at": "2026-12-17T09:40:00-05:00",
+      "author": "Sam Okada",
+      "role": "Member Advocacy",
+      "text": "One voicemail so far. I would not resubmit until we have the primary."
+    }
+  ]
+}

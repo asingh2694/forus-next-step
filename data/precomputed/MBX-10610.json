@@ -1,0 +1,102 @@
+{
+  "skill_id": "next-step",
+  "skill_version": "1.0.0",
+  "sop_id": "OPS-SOP-041",
+  "sop_version": "3.4",
+  "case_id": "MBX-10610",
+  "recommended_next_step": {
+    "action_code": "REQUEST_PRIMARY_COVERAGE_DOCS",
+    "action_label": "Request primary coverage documentation from the member",
+    "owner_role": "Member Advocacy",
+    "summary": "Ask Lila Nguyen for primary coverage documentation. The claim was rejected for coordination of benefits, the primary payer field is empty, and 1 outreach attempt is logged.",
+    "due_within": "1 business day"
+  },
+  "confidence": "high",
+  "confidence_rationale": "The reason code, the empty primary payer, and the outreach count match section 7.2. No message tells the operator to resubmit.",
+  "sop_citations": [
+    {
+      "section_id": "7.2",
+      "heading": "Coordination of benefits, primary payer missing",
+      "quote": "If the reason code is coordination of benefits and the primary payer name is missing, do not resubmit.",
+      "why_relevant": "The case cannot be resubmitted while the primary payer is missing."
+    },
+    {
+      "section_id": "7.2",
+      "heading": "Coordination of benefits, primary payer missing",
+      "quote": "If fewer than two member outreach attempts are logged, the next step is to request primary coverage documentation from the member.",
+      "why_relevant": "Fewer than two attempts means the next step is a documentation request."
+    },
+    {
+      "section_id": "7.2",
+      "heading": "Coordination of benefits, primary payer missing",
+      "quote": "Do not invent a primary payer.",
+      "why_relevant": "The empty field stays empty."
+    }
+  ],
+  "evidence": [
+    {
+      "source_type": "case_field",
+      "source_id": "field:reason_code",
+      "quote": "reason_code: COORDINATION_OF_BENEFITS",
+      "supports": "The reason code is coordination of benefits."
+    },
+    {
+      "source_type": "case_field",
+      "source_id": "field:primary_payer_name",
+      "quote": "primary_payer_name: (empty)",
+      "supports": "The primary payer field is empty."
+    },
+    {
+      "source_type": "case_field",
+      "source_id": "field:outreach_count",
+      "quote": "outreach_attempts: 1",
+      "supports": "The outreach count is under two."
+    },
+    {
+      "source_type": "case_note",
+      "source_id": "note-d1",
+      "quote": "Claim rejected for coordination of benefits. Primary payer name is not on the rejection. Called the member on 2026-12-15, left a voicemail asking for the other insurance card. No document has come back.",
+      "supports": "The note records the rejection and the outreach already tried."
+    },
+    {
+      "source_type": "message",
+      "source_id": "msg-d1",
+      "quote": "One voicemail so far. I would not resubmit until we have the primary.",
+      "supports": "The thread agrees not to resubmit yet."
+    }
+  ],
+  "conflicts": [],
+  "missing_information": [
+    {
+      "field": "primary_payer_name",
+      "why_needed": "It blocks resubmission under section 7.1. It does not block the documentation request in section 7.2.",
+      "blocking": false
+    }
+  ],
+  "escalation": {
+    "escalate": false,
+    "reason": "Section 7.2 names the documentation request. Escalation to the Member Advocacy Lead waits until two attempts are logged.",
+    "escalate_to": null,
+    "question_for_human": null
+  },
+  "human_must_decide": [
+    "Whether the next outreach is another call or a portal message. Section 7.2 names the step, not the channel."
+  ],
+  "could_not_determine": [],
+  "refused_to_guess": false,
+  "calculations": [],
+  "blocked_sop_path": null,
+  "trace": [
+    "Opened MBX-10610 for Lila Nguyen as of 2026-12-17T15:00:00-05:00.",
+    "Scope flags: none.",
+    "Case type claim_rejection is in scope for a benefit next step.",
+    "No teammate message contradicts a rule this procedure checks.",
+    "Primary payer missing and fewer than two outreaches. Section 7.2."
+  ],
+  "seen_but_not_used": [],
+  "inputs_reviewed": {
+    "note_count": 1,
+    "message_count": 1,
+    "as_of": "2026-12-17T15:00:00-05:00"
+  }
+}

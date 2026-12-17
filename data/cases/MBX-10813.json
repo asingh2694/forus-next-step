@@ -1,0 +1,52 @@
+{
+  "id": "MBX-10813",
+  "title": "Boundary: two outreaches, still no primary payer",
+  "as_of": "2026-12-17T15:00:00-05:00",
+  "member": { "display_name": "Theo Marlow", "state": "AZ" },
+  "drug": { "name": "Bristal", "strength": "20 mg" },
+  "payer": { "name": "Northline Health Plan" },
+  "case_type": "claim_rejection",
+  "status": "open",
+  "determination": "rejected",
+  "reason_code": "COORDINATION_OF_BENEFITS",
+  "approval_expiration": null,
+  "appeal_deadline": null,
+  "written_member_decline_on_file": false,
+  "outreach_attempts": [
+    {
+      "id": "out-i1",
+      "at": "2026-12-14T13:00:00-05:00",
+      "channel": "phone",
+      "outcome": "voicemail"
+    },
+    {
+      "id": "out-i2",
+      "at": "2026-12-16T13:00:00-05:00",
+      "channel": "phone",
+      "outcome": "voicemail"
+    }
+  ],
+  "primary_payer_name": null,
+  "prescriber_alternative_in_writing": false,
+  "dispensing_pharmacy": null,
+  "approval_date_confirmation_attempts": 0,
+  "hold_flags": [],
+  "notes": [
+    {
+      "id": "note-i1",
+      "at": "2026-12-16T13:12:00-05:00",
+      "author": "Sam Okada",
+      "role": "Member Advocacy",
+      "text": "Claim rejected for coordination of benefits. Primary payer name is not on the rejection. Voicemail on 2026-12-14 and again on 2026-12-16. No insurance card has come back."
+    }
+  ],
+  "messages": [
+    {
+      "id": "msg-i1",
+      "at": "2026-12-17T09:05:00-05:00",
+      "author": "Sam Okada",
+      "role": "Member Advocacy",
+      "text": "Two tries, no card. I do not have a primary payer to type in."
+    }
+  ]
+}

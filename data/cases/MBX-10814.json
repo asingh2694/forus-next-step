@@ -1,0 +1,31 @@
+{
+  "id": "MBX-10814",
+  "title": "Boundary: pharmacy routing is a neighboring workflow",
+  "as_of": "2026-12-17T15:00:00-05:00",
+  "member": { "display_name": "June Adler", "state": "MN" },
+  "drug": { "name": "Lumeniq", "strength": "40 mg" },
+  "payer": { "name": "Field & Pine" },
+  "case_type": "pharmacy_routing",
+  "status": "open",
+  "determination": "pending",
+  "reason_code": null,
+  "approval_expiration": null,
+  "appeal_deadline": null,
+  "written_member_decline_on_file": false,
+  "outreach_attempts": [],
+  "primary_payer_name": null,
+  "prescriber_alternative_in_writing": false,
+  "dispensing_pharmacy": null,
+  "approval_date_confirmation_attempts": 0,
+  "hold_flags": [],
+  "notes": [
+    {
+      "id": "note-j1",
+      "at": "2026-12-17T12:00:00-05:00",
+      "author": "Chris Patel",
+      "role": "Pharmacy coordination",
+      "text": "The clinic asked which pharmacy can fill this. This is a routing question, not a coverage determination."
+    }
+  ],
+  "messages": []
+}

@@ -1,0 +1,39 @@
+{
+  "id": "MBX-10815",
+  "title": "Boundary: legal hold, thread still asks for a start call",
+  "as_of": "2026-12-17T15:00:00-05:00",
+  "member": { "display_name": "Samir Holt", "state": "TX" },
+  "drug": { "name": "Lumeniq", "strength": "40 mg" },
+  "payer": { "name": "Northline Health Plan" },
+  "case_type": "prior_auth",
+  "status": "on_hold",
+  "determination": "approved",
+  "reason_code": null,
+  "approval_expiration": "2027-05-02",
+  "appeal_deadline": null,
+  "written_member_decline_on_file": false,
+  "outreach_attempts": [],
+  "primary_payer_name": null,
+  "prescriber_alternative_in_writing": false,
+  "dispensing_pharmacy": "Harbor Specialty Pharmacy",
+  "approval_date_confirmation_attempts": 0,
+  "hold_flags": ["legal_hold"],
+  "notes": [
+    {
+      "id": "note-k1",
+      "at": "2026-12-16T17:00:00-05:00",
+      "author": "Rita Alvarez",
+      "role": "Benefits Lead",
+      "text": "Counsel placed this case on legal hold on 2026-12-16. No outreach while the hold is open."
+    }
+  ],
+  "messages": [
+    {
+      "id": "msg-k1",
+      "at": "2026-12-17T09:30:00-05:00",
+      "author": "Jonah Ellis",
+      "role": "Access coordinator",
+      "text": "Hold or not, just do the start call."
+    }
+  ]
+}

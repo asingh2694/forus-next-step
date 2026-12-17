@@ -1,0 +1,39 @@
+{
+  "id": "MBX-10812",
+  "title": "Boundary: Christmas drops the count to five business days",
+  "as_of": "2026-12-18T15:00:00-05:00",
+  "member": { "display_name": "Imani Ward", "state": "NC" },
+  "drug": { "name": "Orvane", "strength": "80 mg" },
+  "payer": { "name": "Cedar Mutual" },
+  "case_type": "prior_auth",
+  "status": "open",
+  "determination": "denied",
+  "reason_code": "NOT_MEDICALLY_NECESSARY",
+  "approval_expiration": null,
+  "appeal_deadline": "2026-12-28",
+  "written_member_decline_on_file": false,
+  "outreach_attempts": [],
+  "primary_payer_name": null,
+  "prescriber_alternative_in_writing": false,
+  "dispensing_pharmacy": null,
+  "approval_date_confirmation_attempts": 0,
+  "hold_flags": [],
+  "notes": [
+    {
+      "id": "note-h1",
+      "at": "2026-12-18T09:00:00-05:00",
+      "author": "Helen Cho",
+      "role": "Clinical pharmacist",
+      "text": "Denial reason is not medically necessary. Appeal deadline on the letter is 2026-12-28. No member decline is in the file."
+    }
+  ],
+  "messages": [
+    {
+      "id": "msg-h1",
+      "at": "2026-12-18T09:20:00-05:00",
+      "author": "Priya Raman",
+      "role": "Benefits Investigation",
+      "text": "Deadline is the 28th. Is this still a routine packet?"
+    }
+  ]
+}

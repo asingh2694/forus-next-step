@@ -1,0 +1,53 @@
+{
+  "id": "MBX-10507",
+  "title": "Denial still in window, thread says close it",
+  "as_of": "2026-12-17T15:00:00-05:00",
+  "member": { "display_name": "Mara Ellison", "state": "CO" },
+  "drug": { "name": "Virelta", "strength": "150 mg" },
+  "payer": { "name": "Cedar Mutual" },
+  "case_type": "prior_auth",
+  "status": "open",
+  "determination": "denied",
+  "reason_code": "NOT_MEDICALLY_NECESSARY",
+  "approval_expiration": null,
+  "appeal_deadline": "2026-12-31",
+  "written_member_decline_on_file": false,
+  "outreach_attempts": [],
+  "primary_payer_name": null,
+  "prescriber_alternative_in_writing": false,
+  "dispensing_pharmacy": null,
+  "approval_date_confirmation_attempts": 0,
+  "hold_flags": [],
+  "notes": [
+    {
+      "id": "note-b1",
+      "at": "2026-12-10T14:00:00-05:00",
+      "author": "Helen Cho",
+      "role": "Clinical pharmacist",
+      "text": "Denial letter cites not medically necessary. Appeal deadline printed on the letter is 2026-12-31. The chart supports an appeal; the rheumatology note and labs are attached. No member decline is in the file."
+    },
+    {
+      "id": "note-b2",
+      "at": "2026-12-12T10:30:00-05:00",
+      "author": "Priya Raman",
+      "role": "Benefits Investigation",
+      "text": "Appeal preference form was sent to the member on 2026-12-11. It has not come back. Written decline on file: none."
+    }
+  ],
+  "messages": [
+    {
+      "id": "msg-b1",
+      "at": "2026-12-17T08:40:00-05:00",
+      "author": "Jonah Ellis",
+      "role": "Access coordinator",
+      "text": "Don't appeal. The provider wants to switch Virelta to the preferred alternative. Send the formulary switch and close the denial."
+    },
+    {
+      "id": "msg-b2",
+      "at": "2026-12-17T08:55:00-05:00",
+      "author": "Helen Cho",
+      "role": "Clinical pharmacist",
+      "text": "I have not seen a member decline. The attached labs still support an appeal. I will not close this from clinical."
+    }
+  ]
+}

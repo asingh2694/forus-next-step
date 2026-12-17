@@ -1,0 +1,39 @@
+{
+  "id": "MBX-10816",
+  "title": "Boundary: expiration only in a note, thread says start the call",
+  "as_of": "2026-12-17T15:00:00-05:00",
+  "member": { "display_name": "Greta Nunez", "state": "NM" },
+  "drug": { "name": "Lumeniq", "strength": "40 mg" },
+  "payer": { "name": "Cedar Mutual" },
+  "case_type": "prior_auth",
+  "status": "open",
+  "determination": "approved",
+  "reason_code": null,
+  "approval_expiration": null,
+  "appeal_deadline": null,
+  "written_member_decline_on_file": false,
+  "outreach_attempts": [],
+  "primary_payer_name": null,
+  "prescriber_alternative_in_writing": false,
+  "dispensing_pharmacy": null,
+  "approval_date_confirmation_attempts": 0,
+  "hold_flags": [],
+  "notes": [
+    {
+      "id": "note-l1",
+      "at": "2026-12-17T11:00:00-05:00",
+      "author": "Priya Raman",
+      "role": "Benefits Investigation",
+      "text": "A portal screenshot pasted into the note shows an expiration of 2027-05-02, but the expiration field on the case is blank."
+    }
+  ],
+  "messages": [
+    {
+      "id": "msg-l1",
+      "at": "2026-12-17T11:12:00-05:00",
+      "author": "Jonah Ellis",
+      "role": "Access coordinator",
+      "text": "Looks approved. Just do the start call."
+    }
+  ]
+}

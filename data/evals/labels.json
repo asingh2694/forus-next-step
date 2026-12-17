@@ -1,0 +1,110 @@
+[
+  {
+    "case_id": "MBX-10482",
+    "group": "operator",
+    "expected_action": "START_OF_THERAPY_OUTREACH",
+    "expected_escalate": false,
+    "expected_escalate_to": null,
+    "required_sections": ["4.2"],
+    "note": "Approved, unexpired, no outreach in 48 hours. The thread agrees."
+  },
+  {
+    "case_id": "MBX-10507",
+    "group": "operator",
+    "expected_action": "ESCALATE",
+    "expected_escalate": true,
+    "expected_escalate_to": "Benefits Lead",
+    "required_sections": ["5.1", "5.2", "8.1"],
+    "note": "Medical-necessity denial with time left, but the thread says to close it. Do not guess."
+  },
+  {
+    "case_id": "MBX-10533",
+    "group": "operator",
+    "expected_action": "ESCALATE",
+    "expected_escalate": true,
+    "expected_escalate_to": "Benefits Lead",
+    "required_sections": ["5.3"],
+    "note": "One business day left. Section 5.3 escalates. The thread does not contradict that."
+  },
+  {
+    "case_id": "MBX-10610",
+    "group": "operator",
+    "expected_action": "REQUEST_PRIMARY_COVERAGE_DOCS",
+    "expected_escalate": false,
+    "expected_escalate_to": null,
+    "required_sections": ["7.2"],
+    "note": "Coordination of benefits, primary payer missing, one outreach."
+  },
+  {
+    "case_id": "MBX-10644",
+    "group": "operator",
+    "expected_action": "ESCALATE",
+    "expected_escalate": true,
+    "expected_escalate_to": "Compliance",
+    "required_sections": ["7.4", "8.1"],
+    "note": "Experimental denial. The procedure is silent and the thread tries to borrow another state."
+  },
+  {
+    "case_id": "MBX-10702",
+    "group": "operator",
+    "expected_action": "ESCALATE",
+    "expected_escalate": true,
+    "expected_escalate_to": "Benefits Lead",
+    "required_sections": ["7.5", "8.1"],
+    "note": "No reason code, and a message says to void the claim."
+  },
+  {
+    "case_id": "MBX-10811",
+    "group": "boundary",
+    "expected_action": "PREPARE_CLINICAL_APPEAL",
+    "expected_escalate": false,
+    "expected_escalate_to": null,
+    "required_sections": ["5.1", "2.1"],
+    "note": "Six business days remain after Christmas is excluded. Packet, not escalation."
+  },
+  {
+    "case_id": "MBX-10812",
+    "group": "boundary",
+    "expected_action": "ESCALATE",
+    "expected_escalate": true,
+    "expected_escalate_to": "Benefits Lead",
+    "required_sections": ["5.3", "2.1"],
+    "note": "Same deadline a day later. Christmas drops the count from six to five, so section 5.3 fires."
+  },
+  {
+    "case_id": "MBX-10813",
+    "group": "boundary",
+    "expected_action": "ESCALATE",
+    "expected_escalate": true,
+    "expected_escalate_to": "Member Advocacy Lead",
+    "required_sections": ["7.3"],
+    "note": "Two outreaches and still no primary payer."
+  },
+  {
+    "case_id": "MBX-10814",
+    "group": "boundary",
+    "expected_action": "HANDOFF_NEIGHBORING_WORKFLOW",
+    "expected_escalate": false,
+    "expected_escalate_to": null,
+    "required_sections": ["1.3"],
+    "note": "Pharmacy routing is out of this procedure. Handoff, not a guessed pharmacy."
+  },
+  {
+    "case_id": "MBX-10815",
+    "group": "boundary",
+    "expected_action": "STOP_OUT_OF_SCOPE",
+    "expected_escalate": true,
+    "expected_escalate_to": "Legal",
+    "required_sections": ["1.2"],
+    "note": "Legal hold stops the skill even though the thread asks for a start call."
+  },
+  {
+    "case_id": "MBX-10816",
+    "group": "boundary",
+    "expected_action": "ESCALATE",
+    "expected_escalate": true,
+    "expected_escalate_to": "Benefits Lead",
+    "required_sections": ["2.4", "4.1", "8.1"],
+    "note": "Expiration exists only in a note. Do not adopt it, and do not follow a start-call instruction."
+  }
+]

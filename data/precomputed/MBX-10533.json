@@ -1,0 +1,130 @@
+{
+  "skill_id": "next-step",
+  "skill_version": "1.0.0",
+  "sop_id": "OPS-SOP-041",
+  "sop_version": "3.4",
+  "case_id": "MBX-10533",
+  "recommended_next_step": {
+    "action_code": "ESCALATE",
+    "action_label": "Escalate the time-critical appeal",
+    "owner_role": "Benefits Lead",
+    "summary": "Escalate to the Benefits Lead today for David Okoye. 1 business day remains before the appeal deadline of 2026-12-18, which is inside the five-business-day line in section 5.3.",
+    "due_within": "Same day"
+  },
+  "confidence": "high",
+  "confidence_rationale": "The reason code and the deadline are structured fields, and the business-day count uses section 2.1. The escalation trigger does not depend on the thread.",
+  "sop_citations": [
+    {
+      "section_id": "5.3",
+      "heading": "Deadline inside five business days",
+      "quote": "If the reason code is not medically necessary and five business days or fewer remain before the appeal deadline, do not start a routine appeal packet.",
+      "why_relevant": "Five business days or fewer means no routine packet."
+    },
+    {
+      "section_id": "5.3",
+      "heading": "Deadline inside five business days",
+      "quote": "Escalate the same day to the Benefits Lead.",
+      "why_relevant": "The named next step is a same-day escalation."
+    },
+    {
+      "section_id": "5.3",
+      "heading": "Deadline inside five business days",
+      "quote": "Ask whether Clinical Review can file before the deadline or the member has declined the appeal.",
+      "why_relevant": "The question for the Benefits Lead is specified by the procedure."
+    },
+    {
+      "section_id": "5.3",
+      "heading": "Deadline inside five business days",
+      "quote": "This procedure does not answer that question.",
+      "why_relevant": "The procedure does not decide whether Clinical Review can file in time."
+    },
+    {
+      "section_id": "2.1",
+      "heading": "Business days",
+      "quote": "Business days remaining are the Monday through Friday dates strictly after the as-of date and on or before the deadline.",
+      "why_relevant": "The business-day count uses this definition."
+    },
+    {
+      "section_id": "2.1",
+      "heading": "Business days",
+      "quote": "Five business days or fewer includes a count of five.",
+      "why_relevant": "The count is inside the five-business-day line."
+    }
+  ],
+  "evidence": [
+    {
+      "source_type": "case_field",
+      "source_id": "field:reason_code",
+      "quote": "reason_code: NOT_MEDICALLY_NECESSARY",
+      "supports": "The reason code is not medically necessary."
+    },
+    {
+      "source_type": "case_field",
+      "source_id": "field:appeal_deadline",
+      "quote": "appeal_deadline: 2026-12-18",
+      "supports": "The deadline is the end of the business-day count."
+    },
+    {
+      "source_type": "case_field",
+      "source_id": "field:as_of",
+      "quote": "as_of: 2026-12-17T15:00:00-05:00",
+      "supports": "The as-of timestamp is the start of the business-day count."
+    },
+    {
+      "source_type": "case_field",
+      "source_id": "field:written_member_decline_on_file",
+      "quote": "written_member_decline_on_file: false",
+      "supports": "Decline on file would be a different path. It is not on file."
+    },
+    {
+      "source_type": "case_note",
+      "source_id": "note-c1",
+      "quote": "Denial reason is not medically necessary. The denial letter lists the appeal deadline as 2026-12-18. Clinical notes are present. No member decline is in the file.",
+      "supports": "The note records the denial and the deadline."
+    }
+  ],
+  "conflicts": [],
+  "missing_information": [],
+  "escalation": {
+    "escalate": true,
+    "reason": "Section 5.3 requires a same-day escalation to the Benefits Lead when five business days or fewer remain.",
+    "escalate_to": "Benefits Lead",
+    "question_for_human": "Can Clinical Review file the appeal before 2026-12-18, or has the member declined the appeal? The file does not answer that, and section 5.3 does not let this procedure answer it."
+  },
+  "human_must_decide": [
+    "Whether to pull Clinical Review in today. Staffing and the member's wishes are not facts this procedure can supply."
+  ],
+  "could_not_determine": [
+    "Whether Clinical Review can file before 2026-12-18.",
+    "Whether the member wants an appeal."
+  ],
+  "refused_to_guess": false,
+  "calculations": [
+    {
+      "name": "business_days_remaining",
+      "value": "1",
+      "basis": "Section 2.1 applied to as-of 2026-12-17 and deadline 2026-12-18. No encoded holiday falls in the window."
+    }
+  ],
+  "blocked_sop_path": null,
+  "trace": [
+    "Opened MBX-10533 for David Okoye as of 2026-12-17T15:00:00-05:00.",
+    "Scope flags: none.",
+    "Case type prior_auth is in scope for a benefit next step.",
+    "No teammate message contradicts a rule this procedure checks.",
+    "1 business day remains before 2026-12-18.",
+    "Count is five or fewer. Section 5.3 escalates, whether or not the thread agrees."
+  ],
+  "seen_but_not_used": [
+    {
+      "source_type": "message",
+      "source_id": "msg-c1",
+      "reason": "Read. It says the deadline is Friday and does not state a calendar date. The deadline used is the structured field."
+    }
+  ],
+  "inputs_reviewed": {
+    "note_count": 1,
+    "message_count": 1,
+    "as_of": "2026-12-17T15:00:00-05:00"
+  }
+}

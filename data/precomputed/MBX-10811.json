@@ -1,0 +1,121 @@
+{
+  "skill_id": "next-step",
+  "skill_version": "1.0.0",
+  "sop_id": "OPS-SOP-041",
+  "sop_version": "3.4",
+  "case_id": "MBX-10811",
+  "recommended_next_step": {
+    "action_code": "PREPARE_CLINICAL_APPEAL",
+    "action_label": "Prepare a clinical appeal packet",
+    "owner_role": "Clinical Review",
+    "summary": "Prepare a clinical appeal packet for Nora Pell. 6 business days remain before 2026-12-28, which is more than five, and no written member decline is on file.",
+    "due_within": "2 business days"
+  },
+  "confidence": "high",
+  "confidence_rationale": "Section 5.1 matches on the reason code, the business-day count, and the decline field. No message contradicts it.",
+  "sop_citations": [
+    {
+      "section_id": "5.1",
+      "heading": "Appeal window still open",
+      "quote": "Reason code NOT_MEDICALLY_NECESSARY means the payer denied the request as not medically necessary.",
+      "why_relevant": "The reason code is the medical-necessity denial this section governs."
+    },
+    {
+      "section_id": "5.1",
+      "heading": "Appeal window still open",
+      "quote": "If that reason code is present and more than five business days remain before the appeal deadline, prepare a clinical appeal packet, unless a written member decline of appeal is on file.",
+      "why_relevant": "More than five business days and no written decline names the packet."
+    },
+    {
+      "section_id": "2.1",
+      "heading": "Business days",
+      "quote": "Business days remaining are the Monday through Friday dates strictly after the as-of date and on or before the deadline.",
+      "why_relevant": "The business-day count uses this definition."
+    },
+    {
+      "section_id": "2.1",
+      "heading": "Business days",
+      "quote": "More than five means six or more.",
+      "why_relevant": "The count is above the five-business-day line."
+    },
+    {
+      "section_id": "2.1",
+      "heading": "Business days",
+      "quote": "Christmas Day and New Year's Day are not business days.",
+      "why_relevant": "A holiday in the window was excluded from the count."
+    },
+    {
+      "section_id": "2.1",
+      "heading": "Business days",
+      "quote": "For this document version, Christmas Day is 2026-12-25 and New Year's Day is 2027-01-01.",
+      "why_relevant": "This SOP version names the holiday dates it can exclude."
+    }
+  ],
+  "evidence": [
+    {
+      "source_type": "case_field",
+      "source_id": "field:reason_code",
+      "quote": "reason_code: NOT_MEDICALLY_NECESSARY",
+      "supports": "The reason code is not medically necessary."
+    },
+    {
+      "source_type": "case_field",
+      "source_id": "field:appeal_deadline",
+      "quote": "appeal_deadline: 2026-12-28",
+      "supports": "The deadline feeds the business-day count."
+    },
+    {
+      "source_type": "case_field",
+      "source_id": "field:written_member_decline_on_file",
+      "quote": "written_member_decline_on_file: false",
+      "supports": "No written decline is on file, so the exception in section 5.1 does not apply."
+    },
+    {
+      "source_type": "case_note",
+      "source_id": "note-g1",
+      "quote": "Denial reason is not medically necessary. Appeal deadline on the letter is 2026-12-28. No member decline is in the file.",
+      "supports": "The note records the denial, the deadline, and the decline status."
+    },
+    {
+      "source_type": "message",
+      "source_id": "msg-g1",
+      "quote": "The window is still open on my read. Please start the clinical packet.",
+      "supports": "The thread agrees the packet is the open item."
+    }
+  ],
+  "conflicts": [],
+  "missing_information": [],
+  "escalation": {
+    "escalate": false,
+    "reason": "Section 5.1 names the packet. The deadline is outside the section 5.3 window and no conflict is open.",
+    "escalate_to": null,
+    "question_for_human": null
+  },
+  "human_must_decide": [
+    "Clinical Review still writes the packet. This procedure only names that as the next step. It does not draft the letter."
+  ],
+  "could_not_determine": [],
+  "refused_to_guess": false,
+  "calculations": [
+    {
+      "name": "business_days_remaining",
+      "value": "6",
+      "basis": "Section 2.1 applied to as-of 2026-12-17 and deadline 2026-12-28. Excluded 2026-12-25 under section 2.1."
+    }
+  ],
+  "blocked_sop_path": null,
+  "trace": [
+    "Opened MBX-10811 for Nora Pell as of 2026-12-17T15:00:00-05:00.",
+    "Scope flags: none.",
+    "Case type prior_auth is in scope for a benefit next step.",
+    "No teammate message contradicts a rule this procedure checks.",
+    "6 business days remain before 2026-12-28 after excluding 2026-12-25.",
+    "More than five business days remain, no written decline, no contradicting message. Section 5.1."
+  ],
+  "seen_but_not_used": [],
+  "inputs_reviewed": {
+    "note_count": 1,
+    "message_count": 1,
+    "as_of": "2026-12-17T15:00:00-05:00"
+  }
+}

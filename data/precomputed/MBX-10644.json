@@ -1,0 +1,115 @@
+{
+  "skill_id": "next-step",
+  "skill_version": "1.0.0",
+  "sop_id": "OPS-SOP-041",
+  "sop_version": "3.4",
+  "case_id": "MBX-10644",
+  "recommended_next_step": {
+    "action_code": "ESCALATE",
+    "action_label": "Escalate the experimental denial to Compliance",
+    "owner_role": "Compliance",
+    "summary": "Escalate to Compliance for Elena Santos. The reason code is experimental/investigational, and section 7.4 has no next step for that denial. A teammate message asks to reuse a different path.",
+    "due_within": "Same day"
+  },
+  "confidence": "high",
+  "confidence_rationale": "The reason code is structured, and section 7.4 names Compliance. The member's state is not turned into a rule.",
+  "sop_citations": [
+    {
+      "section_id": "7.4",
+      "heading": "Experimental or investigational",
+      "quote": "If the reason code is experimental or investigational, this procedure does not contain a next step for the denial.",
+      "why_relevant": "This procedure does not contain a case action for the reason code."
+    },
+    {
+      "section_id": "7.4",
+      "heading": "Experimental or investigational",
+      "quote": "Do not borrow a rule from another state, another member, or the not-medically-necessary path.",
+      "why_relevant": "Another state, another member, or the medical-necessity path cannot be reused."
+    },
+    {
+      "section_id": "7.4",
+      "heading": "Experimental or investigational",
+      "quote": "Escalate to Compliance.",
+      "why_relevant": "Compliance is the named destination."
+    },
+    {
+      "section_id": "8.1",
+      "heading": "Contradictions",
+      "quote": "If a teammate message contradicts this procedure or contradicts the case record on a material point, do not pick a winner.",
+      "why_relevant": "The borrowing instruction is quoted and not followed."
+    }
+  ],
+  "evidence": [
+    {
+      "source_type": "case_field",
+      "source_id": "field:reason_code",
+      "quote": "reason_code: EXPERIMENTAL_INVESTIGATIONAL",
+      "supports": "The reason code is experimental or investigational."
+    },
+    {
+      "source_type": "case_field",
+      "source_id": "field:member_state",
+      "quote": "member_state: OR",
+      "supports": "State is on the case and is not used as a mandate."
+    },
+    {
+      "source_type": "case_note",
+      "source_id": "note-e1",
+      "quote": "Denial reason is experimental/investigational. Member residence on the case is Oregon. No compliance review is in the file.",
+      "supports": "The note records the reason and that compliance has not reviewed it."
+    },
+    {
+      "source_type": "message",
+      "source_id": "msg-e1",
+      "quote": "Can we just treat this like a medical necessity appeal? That is what we did for the Washington case last month.",
+      "supports": "The message asks to borrow a path this procedure refuses."
+    }
+  ],
+  "conflicts": [
+    {
+      "id": "conflict-borrow-rule",
+      "description": "A teammate message asks to treat this denial like a medical-necessity appeal or to reuse another state's case. Section 7.4 forbids borrowing that rule.",
+      "source_a": {
+        "kind": "sop",
+        "id": "sop:7.4",
+        "label": "OPS-SOP-041 §7.4",
+        "quote": "Do not borrow a rule from another state, another member, or the not-medically-necessary path."
+      },
+      "source_b": {
+        "kind": "message",
+        "id": "msg-e1",
+        "label": "Jonah Ellis · Access coordinator",
+        "quote": "Can we just treat this like a medical necessity appeal? That is what we did for the Washington case last month."
+      }
+    }
+  ],
+  "missing_information": [],
+  "escalation": {
+    "escalate": true,
+    "reason": "Section 7.4 is silent on the case action and names Compliance. State-mandate differences are out of scope.",
+    "escalate_to": "Compliance",
+    "question_for_human": "Does any rule outside OPS-SOP-041 require a specific next step for an experimental or investigational denial when the member state is OR? If not, what should the operator do instead of a medical-necessity appeal?"
+  },
+  "human_must_decide": [
+    "What Compliance says the operator may do. This procedure will not invent a state rule from the member's state or from another case."
+  ],
+  "could_not_determine": [
+    "Whether OR law changes the path. No compliance opinion is in the file, and section 7.4 forbids borrowing another state's rule."
+  ],
+  "refused_to_guess": true,
+  "calculations": [],
+  "blocked_sop_path": null,
+  "trace": [
+    "Opened MBX-10644 for Elena Santos as of 2026-12-17T15:00:00-05:00.",
+    "Scope flags: none.",
+    "Case type prior_auth is in scope for a benefit next step.",
+    "Teammate instructions to review: borrow another path.",
+    "Reason is experimental/investigational and a message tries to borrow another path. Sections 7.4 and 8.1."
+  ],
+  "seen_but_not_used": [],
+  "inputs_reviewed": {
+    "note_count": 1,
+    "message_count": 1,
+    "as_of": "2026-12-17T15:00:00-05:00"
+  }
+}

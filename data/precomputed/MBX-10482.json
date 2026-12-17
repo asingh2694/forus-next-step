@@ -1,0 +1,104 @@
+{
+  "skill_id": "next-step",
+  "skill_version": "1.0.0",
+  "sop_id": "OPS-SOP-041",
+  "sop_version": "3.4",
+  "case_id": "MBX-10482",
+  "recommended_next_step": {
+    "action_code": "START_OF_THERAPY_OUTREACH",
+    "action_label": "Schedule the member start-of-therapy outreach",
+    "owner_role": "Member Advocacy",
+    "summary": "Schedule the member start-of-therapy outreach for Rowan Hale on Lumeniq 40 mg. The approval expires 2027-05-02, which is on or after the as-of date, and no outreach is logged in the prior 48 hours.",
+    "due_within": "1 business day"
+  },
+  "confidence": "high",
+  "confidence_rationale": "Section 4.2 matches on the determination, the expiration, and the outreach count. The thread does not contradict it.",
+  "sop_citations": [
+    {
+      "section_id": "4.2",
+      "heading": "Approved, unexpired, and no recent outreach",
+      "quote": "If the determination is Approved, the approval expiration date is on or after the as-of date, and no member outreach attempt is logged in the 48 hours before the as-of timestamp, the next step is to schedule the member start-of-therapy outreach.",
+      "why_relevant": "Approved, unexpired, and no outreach in 48 hours names the start-of-therapy call."
+    }
+  ],
+  "evidence": [
+    {
+      "source_type": "case_field",
+      "source_id": "field:determination",
+      "quote": "determination: approved",
+      "supports": "Section 4.2 requires an Approved determination."
+    },
+    {
+      "source_type": "case_field",
+      "source_id": "field:approval_expiration",
+      "quote": "approval_expiration: 2027-05-02",
+      "supports": "The expiration is on or after the as-of date."
+    },
+    {
+      "source_type": "case_field",
+      "source_id": "field:outreach_count",
+      "quote": "outreach_attempts: 0",
+      "supports": "No outreach attempt is logged."
+    },
+    {
+      "source_type": "case_note",
+      "source_id": "note-a1",
+      "quote": "Payer portal shows the prior authorization approved. Reference NL-88421. Approval window runs 2026-11-02 through 2027-05-02. Dispensing pharmacy on the approval is Harbor Specialty Pharmacy. No member start-of-therapy call is logged.",
+      "supports": "The note records the approval and that no start call is logged."
+    },
+    {
+      "source_type": "case_note",
+      "source_id": "note-a2",
+      "quote": "Harbor Specialty Pharmacy confirmed they can dispense Lumeniq 40 mg once the member completes the start-of-therapy call.",
+      "supports": "The pharmacy is waiting on the start-of-therapy call."
+    },
+    {
+      "source_type": "message",
+      "source_id": "msg-a1",
+      "quote": "Approval is on file under NL-88421. If you have capacity, the start-of-therapy call is the open item.",
+      "supports": "The thread names the same open item."
+    }
+  ],
+  "conflicts": [],
+  "missing_information": [
+    {
+      "field": "preferred_outreach_window",
+      "why_needed": "Scheduling the call. Section 4.2 does not need a time of day to name the step.",
+      "blocking": false
+    }
+  ],
+  "escalation": {
+    "escalate": false,
+    "reason": "Section 4.2 names the outreach and says not to escalate.",
+    "escalate_to": null,
+    "question_for_human": null
+  },
+  "human_must_decide": [
+    "Which time to offer. The phone on the case is (555) 014-2208. A teammate's offer of capacity is not a member-preferred time. This procedure does not place the call."
+  ],
+  "could_not_determine": [],
+  "refused_to_guess": false,
+  "calculations": [],
+  "blocked_sop_path": null,
+  "trace": [
+    "Opened MBX-10482 for Rowan Hale as of 2026-12-17T15:00:00-05:00.",
+    "Scope flags: none.",
+    "Case type prior_auth is in scope for a benefit next step.",
+    "No teammate message contradicts a rule this procedure checks.",
+    "Determination is approved. Expiration field is valid.",
+    "Approval is unexpired. Outreach attempts in the prior 48 hours: none.",
+    "Section 4.2 matches. No contradicting message."
+  ],
+  "seen_but_not_used": [
+    {
+      "source_type": "message",
+      "source_id": "msg-a2",
+      "reason": "Read. It offers capacity at a time of day. It is not a member-preferred time, and the matched rule does not need it."
+    }
+  ],
+  "inputs_reviewed": {
+    "note_count": 2,
+    "message_count": 2,
+    "as_of": "2026-12-17T15:00:00-05:00"
+  }
+}

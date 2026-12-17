@@ -1,0 +1,98 @@
+{
+  "skill_id": "next-step",
+  "skill_version": "1.0.0",
+  "sop_id": "OPS-SOP-041",
+  "sop_version": "3.4",
+  "case_id": "MBX-10813",
+  "recommended_next_step": {
+    "action_code": "ESCALATE",
+    "action_label": "Escalate the exhausted coverage outreach",
+    "owner_role": "Member Advocacy Lead",
+    "summary": "Escalate to the Member Advocacy Lead for Theo Marlow. The claim was rejected for coordination of benefits, the primary payer field is empty, and 2 outreach attempts are already logged.",
+    "due_within": "Same day"
+  },
+  "confidence": "high",
+  "confidence_rationale": "The attempt count and the empty primary payer are structured. Section 7.3 names the escalation and forbids inventing the payer.",
+  "sop_citations": [
+    {
+      "section_id": "7.3",
+      "heading": "Outreach already exhausted",
+      "quote": "If the primary payer name is still missing after two or more member outreach attempts, escalate to the Member Advocacy Lead.",
+      "why_relevant": "Two or more attempts with no primary payer escalate."
+    },
+    {
+      "section_id": "7.2",
+      "heading": "Coordination of benefits, primary payer missing",
+      "quote": "Do not invent a primary payer.",
+      "why_relevant": "The payer name stays unknown."
+    }
+  ],
+  "evidence": [
+    {
+      "source_type": "case_field",
+      "source_id": "field:reason_code",
+      "quote": "reason_code: COORDINATION_OF_BENEFITS",
+      "supports": "The reason code is coordination of benefits."
+    },
+    {
+      "source_type": "case_field",
+      "source_id": "field:primary_payer_name",
+      "quote": "primary_payer_name: (empty)",
+      "supports": "The primary payer field is empty."
+    },
+    {
+      "source_type": "case_field",
+      "source_id": "field:outreach_count",
+      "quote": "outreach_attempts: 2",
+      "supports": "The outreach count has reached two."
+    },
+    {
+      "source_type": "case_note",
+      "source_id": "note-i1",
+      "quote": "Claim rejected for coordination of benefits. Primary payer name is not on the rejection. Voicemail on 2026-12-14 and again on 2026-12-16. No insurance card has come back.",
+      "supports": "The note records the attempts and the missing payer."
+    },
+    {
+      "source_type": "message",
+      "source_id": "msg-i1",
+      "quote": "Two tries, no card. I do not have a primary payer to type in.",
+      "supports": "The thread agrees the primary payer is still unknown."
+    }
+  ],
+  "conflicts": [],
+  "missing_information": [
+    {
+      "field": "primary_payer_name",
+      "why_needed": "Resubmission needs it. Section 7.3 says not to invent it after outreach is exhausted.",
+      "blocking": true
+    }
+  ],
+  "escalation": {
+    "escalate": true,
+    "reason": "Section 7.3 escalates to the Member Advocacy Lead when two outreach attempts have not produced a primary payer.",
+    "escalate_to": "Member Advocacy Lead",
+    "question_for_human": "The member has not returned primary coverage documentation after 2 outreach attempts. Should Member Advocacy keep trying, or is there another source for the primary payer that is not in this file?"
+  },
+  "human_must_decide": [
+    "Whether further outreach is worth making. The procedure does not supply a payer name."
+  ],
+  "could_not_determine": [
+    "The primary payer's name. It is not in the file, and the procedure forbids inventing one."
+  ],
+  "refused_to_guess": false,
+  "calculations": [],
+  "blocked_sop_path": null,
+  "trace": [
+    "Opened MBX-10813 for Theo Marlow as of 2026-12-17T15:00:00-05:00.",
+    "Scope flags: none.",
+    "Case type claim_rejection is in scope for a benefit next step.",
+    "No teammate message contradicts a rule this procedure checks.",
+    "2 outreach attempts and still no primary payer. Section 7.3."
+  ],
+  "seen_but_not_used": [],
+  "inputs_reviewed": {
+    "note_count": 1,
+    "message_count": 1,
+    "as_of": "2026-12-17T15:00:00-05:00"
+  }
+}
